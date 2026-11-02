@@ -16,6 +16,69 @@ The project focuses on basic database design, relational tables and SQL queries 
 * Relations between players, clubs, agents and positions
 * Example SQL queries using joins, grouping, filtering and aggregation
 
+## Database diagram
+
+The 9 tables and how they are connected, drawn from the `CREATE TABLE` statements in the SQL script. Table and column names are in Danish, as in the database.
+
+```mermaid
+erDiagram
+    Praesident ||--o{ Klub : "leads"
+    Klub ||--o{ Traener : "employs"
+    Nationalitet ||--o{ Traener : "nationality of"
+    Klub ||--o{ Fodboldspiller : "has"
+    Agent ||--o{ Fodboldspiller : "represents"
+    Alder ||--o{ Fodboldspiller : "age of"
+    Nationalitet ||--o{ Fodboldspiller : "nationality of"
+    Fodboldspiller ||--o{ SpillerSom : "plays as"
+    Position ||--o{ SpillerSom : "position in"
+
+    Praesident {
+        int pId PK
+        varchar pNavn
+    }
+    Klub {
+        int kId PK
+        varchar kNavn
+        int pId FK
+    }
+    Traener {
+        int tId PK
+        varchar tNavn
+        int KlubId FK
+        int NationalitetId FK
+    }
+    Fodboldspiller {
+        int fId PK
+        varchar fNavn
+        int alId FK
+        int aId FK
+        int kId FK
+        int nId FK
+    }
+    SpillerSom {
+        int fId PK, FK
+        int poId PK, FK
+    }
+    Agent {
+        int aId PK
+        varchar aNavn
+    }
+    Alder {
+        int alId PK
+        varchar alNavn
+    }
+    Nationalitet {
+        int nId PK
+        varchar nNavn
+    }
+    Position {
+        int poId PK
+        varchar poNavn
+    }
+```
+
+`SpillerSom` links players and positions, so one player can have several positions.
+
 ## Example use cases
 
 The database can be used to answer questions such as:
