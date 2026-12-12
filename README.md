@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg?v=1" width="100%" alt="Superliga SQL. A relational database of Danish Superliga clubs, players, coaches and agents. High school project, grade 12." />
+  <img src="assets/banner.svg?v=2" width="100%" alt="Superliga SQL. A relational database of Danish Superliga clubs, players, coaches and agents. High school project, grade 12." />
 </p>
 
 This project was created as part of my Informatik C course at Københavns Åbne Gymnasium.
