@@ -1,4 +1,6 @@
-# Superliga SQL Database Project
+<p align="center">
+  <img src="assets/banner.svg?v=1" width="100%" alt="Superliga SQL. A relational database of Danish Superliga clubs, players, coaches and agents. High school project, grade 12." />
+</p>
 
 This project was created as part of my Informatik C course at Københavns Åbne Gymnasium.
 The purpose of the project was to build a relational database based on Danish Superliga data and use SQL to structure, store and query football-related information.
